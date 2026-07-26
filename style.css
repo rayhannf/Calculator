@@ -1,160 +1,107 @@
+/* পুরো পেজের বেসিক ডিজাইন */
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
     font-family: Arial, sans-serif;
 }
 
 body {
-    background-color: #f5f5f5;
-}
-
-/* Header Styling */
-.header {
-    background-color: #1a7eb4;
-    color: white;
-    padding: 20px;
-    border-bottom: 5px solid #135d8a;
-}
-
-.header-content {
-    max-width: 900px;
-    margin: 0 auto;
-}
-
-.logo-title {
     display: flex;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 15px;
-}
-
-.logo {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 2px solid white;
-    display: flex;
-    align-items: center;
     justify-content: center;
-    font-weight: bold;
-    font-size: 18px;
-}
-
-.header p {
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-/* Main Content */
-.main-content {
-    display: flex;
-    flex-direction: column;
     align-items: center;
-    padding: 40px 20px;
+    height: 100vh;
+    background-color: #f4f4f9; /* পেজের ব্যাকগ্রাউন্ড কালার */
 }
 
-/* Calculator Body */
+/* ক্যালকুলেটরের মূল বডি */
 .calculator {
-    background-color: #b5b5b5;
-    border: 3px solid #555;
-    border-radius: 20px;
-    padding: 20px;
-    width: 320px;
-    box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
-    position: relative;
-}
-
-/* Display Container */
-.display-container {
-    background-color: #e0f7fa;
+    background-color: #aeb1b3; /* ক্যালকুলেটরের ছাই রঙের বডি */
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.3);
+    width: 350px;
     border: 2px solid #888;
-    border-radius: 10px;
+}
+
+/* উপরের অংশ (CE বাটন এবং ডিসপ্লে) */
+.top-section {
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    padding: 5px;
-    margin-bottom: 20px;
-    height: 50px;
-    box-shadow: inset 2px 2px 5px rgba(0,0,0,0.2);
-}
-
-.btn-ce {
-    background: linear-gradient(to bottom, #ff9e7a, #f36c36);
-    border: 1px solid #c24714;
-    color: black;
-    font-weight: bold;
-    font-size: 16px;
-    padding: 8px 12px;
-    border-radius: 5px;
-    cursor: pointer;
-    box-shadow: 1px 1px 3px rgba(0,0,0,0.3);
-}
-
-.display {
-    flex: 1;
-    text-align: right;
-    font-size: 28px;
-    padding-right: 10px;
-    color: black;
-}
-
-/* Keypad Grid */
-.keypad {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
     margin-bottom: 25px;
 }
 
-/* General Button Styling */
+/* CE বাটনের ডিজাইন */
+.btn-clear {
+    width: 22%;
+    background-color: #f6723e; /* কমলা রঙ */
+    color: black;
+    font-size: 20px;
+    font-weight: bold;
+    border: 1px solid #c85a2d;
+    border-radius: 5px;
+    padding: 15px 0;
+    cursor: pointer;
+    box-shadow: 1px 3px 5px rgba(0,0,0,0.3);
+}
+
+.btn-clear:active {
+    transform: translateY(2px);
+    box-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+/* ডিসপ্লের (স্ক্রিন) ডিজাইন */
+#display {
+    width: 73%;
+    background-color: #e5f5f9; /* হালকা নীলচে সাদা */
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 15px 10px;
+    font-size: 28px;
+    text-align: right; /* লেখা ডানপাশ থেকে উঠবে */
+    color: #000;
+}
+
+/* বাটনগুলোর গ্রিড লেআউট (৪ কলাম) */
+.keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px; /* বাটনগুলোর মাঝের ফাঁকা জায়গা */
+}
+
+/* সাধারণ নম্বর এবং ডট (.) বাটনের ডিজাইন */
 .btn {
-    width: 55px;
-    height: 55px;
-    border-radius: 50%;
-    font-size: 24px;
+    background: linear-gradient(to bottom, #f2f2f2, #d4d4d4);
+    border: 1px solid #aaa;
+    border-radius: 50%; /* বাটন গোল করার জন্য */
+    padding: 20px 0;
+    font-size: 22px;
     font-weight: bold;
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid #777;
-    box-shadow: 2px 3px 5px rgba(0,0,0,0.4);
+    box-shadow: 2px 4px 5px rgba(0,0,0,0.2);
+    color: #000;
 }
 
-.btn:active {
-    box-shadow: inset 2px 3px 5px rgba(0,0,0,0.4);
+/* বাটন ক্লিক করার সময়ের ইফেক্ট */
+.btn:active, .btn-equal:active {
     transform: translateY(2px);
+    box-shadow: 1px 2px 2px rgba(0,0,0,0.2);
 }
 
-/* Number Buttons */
-.num {
-    background: linear-gradient(to bottom, #f0f4f8, #c1cbe0);
+/* ডানপাশের অপারেটর (+, -, *, /) এবং সমান (=) বাটনের ডিজাইন */
+.btn:nth-child(4n), .btn-equal {
+    background: linear-gradient(to bottom, #32cd32, #228b22); /* সবুজ রঙ */
     color: black;
+    border: 1px solid #1e701e;
 }
 
-/* Operator Buttons */
-.op, .op-eq {
-    background: linear-gradient(to bottom, #4ade4a, #15b515);
-    color: black;
-    border: 1px solid #0e7d0e;
-}
-
-/* Watermark */
-.watermark {
-    text-align: center;
-    font-size: 10px;
-    color: #555;
-    letter-spacing: 2px;
-    margin-top: 10px;
-}
-
-/* Fullscreen Link */
-.fullscreen-link {
-    margin-top: 20px;
-    color: #888;
-    font-size: 14px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+/* সমান (=) বাটনটি যেহেতু .btn ক্লাসের ভেতর নেই, তাই এটিকে আলাদাভাবে গোল করা হলো */
+.btn-equal {
+    border-radius: 50%;
+    padding: 20px 0;
+    font-size: 22px;
+    font-weight: bold;
     cursor: pointer;
+    box-shadow: 2px 4px 5px rgba(0,0,0,0.2);
 }

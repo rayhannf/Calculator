@@ -1,72 +1,40 @@
-let currentInput = '0';
-let previousInput = '';
-let operator = null;
+// ডিসপ্লে এবং বাটনগুলো সিলেক্ট করা
+let display = document.getElementById('display');
+let buttons = document.querySelectorAll('.btn'); // নম্বর এবং অপারেটর (+, -, *, /)
+let clearBtn = document.getElementById('clear'); // CE বাটন
+let equalBtn = document.getElementById('equal'); // = বাটন
 
-const displayElement = document.getElementById('display');
+// নম্বর এবং অপারেটর বাটনে ক্লিক করলে যা হবে
+buttons.forEach(button => {
+    button.addEventListener('click', function(e) {
+        let value = e.target.innerText; // ক্লিক করা বাটনের লেখা
 
-function updateDisplay() {
-    // ডিসপ্লেতে ১০টি সংখ্যার বেশি যেন না দেখায় তার ব্যবস্থা
-    if(currentInput.length > 10) {
-        displayElement.innerText = currentInput.substring(0, 10);
-    } else {
-        displayElement.innerText = currentInput;
+        // স্ক্রিনে শুধু 0 থাকলে তা মুছে নতুন সংখ্যা বসবে, নাহলে আগের লেখার পাশে বসবে
+        if (display.value === '0' || display.value === 'Error') {
+            display.value = value;
+        } else {
+            display.value += value;
+        }
+    });
+});
+
+// CE বাটনে ক্লিক করলে স্ক্রিন ক্লিয়ার হবে
+clearBtn.addEventListener('click', function() {
+    display.value = '0';
+});
+
+// = (সমান) বাটনে ক্লিক করলে হিসাব হবে
+equalBtn.addEventListener('click', function() {
+    try {
+        // eval() ফাংশন স্ক্রিনের সমীকরণটি (যেমন: 2+2*5) সমাধান করে
+        let result = eval(display.value); 
+        
+        // যদি ফলাফল ঠিক থাকে, তবে তা স্ক্রিনে দেখাবে
+        if (result !== undefined) {
+            display.value = result;
+        }
+    } catch (error) {
+        // ভুল কিছু ইনপুট দিলে (যেমন: 5++6) Error দেখাবে
+        display.value = 'Error';
     }
-}
-
-function appendNumber(number) {
-    if (currentInput === '0' && number !== '.') {
-        currentInput = number;
-    } else {
-        // একাধিক দশমিক (dot) যেন না বসতে পারে
-        if (number === '.' && currentInput.includes('.')) return;
-        currentInput += number;
-    }
-    updateDisplay();
-}
-
-function setOperator(op) {
-    if (currentInput === '') return;
-    if (previousInput !== '') {
-        calculate();
-    }
-    operator = op;
-    previousInput = currentInput;
-    currentInput = '0';
-}
-
-function calculate() {
-    let computation;
-    const prev = parseFloat(previousInput);
-    const current = parseFloat(currentInput);
-    
-    if (isNaN(prev) || isNaN(current)) return;
-    
-    switch (operator) {
-        case '+':
-            computation = prev + current;
-            break;
-        case '-':
-            computation = prev - current;
-            break;
-        case '*':
-            computation = prev * current;
-            break;
-        case '/':
-            computation = current === 0 ? "Error" : prev / current;
-            break;
-        default:
-            return;
-    }
-    
-    currentInput = computation.toString();
-    operator = null;
-    previousInput = '';
-    updateDisplay();
-}
-
-function clearDisplay() {
-    currentInput = '0';
-    previousInput = '';
-    operator = null;
-    updateDisplay();
-}
+});
