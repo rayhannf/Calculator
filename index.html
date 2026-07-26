@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-title">
+                <div class="logo">
+                    <span class="plus-minus">+/-</span>
+                </div>
+                <h2>Simple Calculator – Free Online Calculator</h2>
+            </div>
+            <p>This is our most Simple Calculator – Big, Easy to use online and free!<br>
+            Check out the simple calculator!<br>
+            This simple online calculator should be great for younger users where more advanced features are not needed.</p>
+        </div>
+    </header>
+
+    <!-- Calculator Section -->
+    <main class="main-content">
+        <div class="calculator">
+            <!-- Display -->
+            <div class="display-container">
+                <button class="btn-ce" onclick="clearDisplay()">CE</button>
+                <div class="display" id="display">0</div>
+            </div>
+
+            <!-- Keypad -->
+            <div class="keypad">
+                <button class="btn num" onclick="appendNumber('7')">7</button>
+                <button class="btn num" onclick="appendNumber('8')">8</button>
+                <button class="btn num" onclick="appendNumber('9')">9</button>
+                <button class="btn op" onclick="setOperator('/')">÷</button>
+
+                <button class="btn num" onclick="appendNumber('4')">4</button>
+                <button class="btn num" onclick="appendNumber('5')">5</button>
+                <button class="btn num" onclick="appendNumber('6')">6</button>
+                <button class="btn op" onclick="setOperator('*')">×</button>
+
+                <button class="btn num" onclick="appendNumber('1')">1</button>
+                <button class="btn num" onclick="appendNumber('2')">2</button>
+                <button class="btn num" onclick="appendNumber('3')">3</button>
+                <button class="btn op" onclick="setOperator('-')">−</button>
+
+                <button class="btn num" onclick="appendNumber('0')">0</button>
+                <button class="btn num" onclick="appendNumber('.')">.</button>
+                <button class="btn op-eq" onclick="calculate()">=</button>
+                <button class="btn op" onclick="setOperator('+')">+</button>
+            </div>
+            
+            <div class="watermark">w w w . o n l i n e - c a l c u l a t o r . c o m</div>
+        </div>
+
+        <div class="fullscreen-link">
+            <span class="icon">⛶</span> Use the Simple Calculator Full Screen
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
