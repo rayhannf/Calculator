@@ -1,107 +1,195 @@
-/* পুরো পেজের বেসিক ডিজাইন */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: Arial, sans-serif;
+    font-family: 'Arial', sans-serif;
 }
 
 body {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
-    background-color: #f4f4f9; /* পেজের ব্যাকগ্রাউন্ড কালার */
+    min-height: 100vh;
+    background-color: #000000; /* সম্পূর্ণ কালো ব্যাকগ্রাউন্ড */
 }
 
-/* ক্যালকুলেটরের মূল বডি */
 .calculator {
-    background-color: #aeb1b3; /* ক্যালকুলেটরের ছাই রঙের বডি */
-    padding: 25px;
-    border-radius: 15px;
-    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.3);
-    width: 350px;
-    border: 2px solid #888;
+    background-color: #000000;
+    width: 380px;
+    padding: 20px;
 }
 
-/* উপরের অংশ (CE বাটন এবং ডিসপ্লে) */
-.top-section {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 25px;
+.display {
+    text-align: right;
+    padding: 20px 10px;
+    margin-bottom: 10px;
 }
 
-/* CE বাটনের ডিজাইন */
-.btn-clear {
-    width: 22%;
-    background-color: #f6723e; /* কমলা রঙ */
-    color: black;
-    font-size: 20px;
-    font-weight: bold;
-    border: 1px solid #c85a2d;
-    border-radius: 5px;
-    padding: 15px 0;
-    cursor: pointer;
-    box-shadow: 1px 3px 5px rgba(0,0,0,0.3);
+#equation {
+    font-size: 45px;
+    color: #ffffff;
+    min-height: 55px;
+    word-wrap: break-word;
 }
 
-.btn-clear:active {
-    transform: translateY(2px);
-    box-shadow: 1px 1px 2px rgba(0,0,0,0.3);
-}
-
-/* ডিসপ্লের (স্ক্রিন) ডিজাইন */
-#display {
-    width: 73%;
-    background-color: #e5f5f9; /* হালকা নীলচে সাদা */
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    padding: 15px 10px;
+#result {
     font-size: 28px;
-    text-align: right; /* লেখা ডানপাশ থেকে উঠবে */
-    color: #000;
+    color: #888888;
+    margin-top: 10px;
+    min-height: 35px;
 }
 
-/* বাটনগুলোর গ্রিড লেআউট (৪ কলাম) */
 .keys {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 15px; /* বাটনগুলোর মাঝের ফাঁকা জায়গা */
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
 }
 
-/* সাধারণ নম্বর এবং ডট (.) বাটনের ডিজাইন */
+/* --------------------------------------
+   iOS থিম অনুযায়ী বাটনের কালার সেটিং
+--------------------------------------- */
+
+/* ১. সাধারণ বাটন এবং নম্বরগুলো (গাঢ় ছাই রঙ) */
 .btn {
-    background: linear-gradient(to bottom, #f2f2f2, #d4d4d4);
-    border: 1px solid #aaa;
-    border-radius: 50%; /* বাটন গোল করার জন্য */
-    padding: 20px 0;
-    font-size: 22px;
-    font-weight: bold;
+    border: none;
+    border-radius: 50px; /* গোলাকার বাটন */
+    height: 60px;
+    font-size: 20px;
     cursor: pointer;
-    box-shadow: 2px 4px 5px rgba(0,0,0,0.2);
-    color: #000;
+    background-color: #333333; /* iOS-এর গাঢ় ছাই রঙ */
+    color: #ffffff;
+    transition: background-color 0.2s ease;
 }
 
-/* বাটন ক্লিক করার সময়ের ইফেক্ট */
-.btn:active, .btn-equal:active {
-    transform: translateY(2px);
-    box-shadow: 1px 2px 2px rgba(0,0,0,0.2);
+/* বাটন চাপলে হালকা হবে */
+.btn:active {
+    background-color: #737373;
 }
 
-/* ডানপাশের অপারেটর (+, -, *, /) এবং সমান (=) বাটনের ডিজাইন */
-.btn:nth-child(4n), .btn-equal {
-    background: linear-gradient(to bottom, #32cd32, #228b22); /* সবুজ রঙ */
-    color: black;
-    border: 1px solid #1e701e;
+/* ২. সায়েন্টিফিক ফাংশন বাটন (আরেকটু ভিন্ন কালার) */
+.fn, .mode {
+    background-color: #212121; /* নম্বর থেকে আলাদা করার জন্য একটু বেশি কালো */
 }
 
-/* সমান (=) বাটনটি যেহেতু .btn ক্লাসের ভেতর নেই, তাই এটিকে আলাদাভাবে গোল করা হলো */
-.btn-equal {
-    border-radius: 50%;
-    padding: 20px 0;
-    font-size: 22px;
+.fn:active, .mode:active {
+    background-color: #444444;
+}
+
+/* Radian/Degree সিলেক্ট করা থাকলে */
+.mode.active {
+    background-color: #a5a5a5;
+    color: #000000;
+}
+
+/* ৩. উপরের অ্যাকশন বাটন (AC, ⌫, %) - হালকা ছাই রঙ */
+.action, .keys button:nth-child(13) { 
+    background-color: #a5a5a5; /* iOS-এর হালকা ছাই রঙ */
+    color: #000000; /* লেখা কালো রঙের হবে */
     font-weight: bold;
+}
+
+.action:active, .keys button:nth-child(13):active {
+    background-color: #d9d9d9; /* চাপ দিলে সাদাটে হবে */
+}
+
+/* ৪. ডানদিকের অপারেটর (+, -, ×, ÷) এবং সমান (=) বাটন - কমলা রঙ */
+.operator, .equal {
+    background-color: #ff9f0a; /* iOS-এর সিগনেচার কমলা রঙ */
+    color: #ffffff;
+    font-size: 26px;
+}
+
+.operator:active, .equal:active {
+    background-color: #ffc07a; /* চাপ দিলে হালকা কমলা হবে */
+}
+
+/* থিম বাটনের ডিজাইন */
+.theme-toggler {
+    text-align: left;
+    margin-bottom: 5px;
+}
+
+#theme-btn {
+    background-color: transparent;
+    color: #ffffff;
+    border: 1px solid #555;
+    padding: 8px 12px;
+    border-radius: 15px;
     cursor: pointer;
-    box-shadow: 2px 4px 5px rgba(0,0,0,0.2);
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+#theme-btn:hover {
+    background-color: #333;
+}
+
+/* =========================================
+   Light Theme (লাইট থিম এর কালার সেটিং)
+========================================== */
+
+/* যখন body তে light-theme ক্লাস থাকবে তখন এই ডিজাইনগুলো কাজ করবে */
+body.light-theme {
+    background-color: #f3f4f6;
+}
+
+body.light-theme .calculator {
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+body.light-theme #equation {
+    color: #111111;
+}
+
+body.light-theme #result {
+    color: #666666;
+}
+
+body.light-theme #theme-btn {
+    color: #111111;
+    border-color: #cccccc;
+}
+
+body.light-theme #theme-btn:hover {
+    background-color: #e5e5e5;
+}
+
+/* লাইট মোডে নম্বর বাটন */
+body.light-theme .btn {
+    background-color: #f0f0f0;
+    color: #000000;
+}
+
+body.light-theme .btn:active {
+    background-color: #d4d4d4;
+}
+
+/* লাইট মোডে সায়েন্টিফিক বাটন */
+body.light-theme .fn, body.light-theme .mode {
+    background-color: #e5e5e5;
+}
+
+body.light-theme .fn:active, body.light-theme .mode:active {
+    background-color: #cccccc;
+}
+
+/* লাইট মোডে অ্যাকশন বাটন */
+body.light-theme .action, body.light-theme .keys button:nth-child(13) {
+    background-color: #d1d5db;
+}
+
+body.light-theme .action:active, body.light-theme .keys button:nth-child(13):active {
+    background-color: #b0b5bd;
+}
+
+/* লাইট মোডে অপারেটর বাটন (কমলা রঙ একই থাকবে) */
+body.light-theme .operator, body.light-theme .equal {
+    background-color: #ff9f0a;
+    color: #ffffff;
+}
+
+body.light-theme .operator:active, body.light-theme .equal:active {
+    background-color: #d97706;
 }
