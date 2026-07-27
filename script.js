@@ -1,9 +1,21 @@
 let equationElement = document.getElementById('equation');
 let resultElement = document.getElementById('result');
 let buttons = document.querySelectorAll('.btn');
+let themeBtn = document.getElementById('theme-btn');
 
 let currentEquation = "";
-let isRadian = true; // ডিফল্টভাবে Radian মোড
+let isRadian = true; 
+let isInv = false; 
+
+// থিম পরিবর্তন করার লজিক
+themeBtn.addEventListener('click', function() {
+    document.body.classList.toggle('light-theme');
+    if (document.body.classList.contains('light-theme')) {
+        themeBtn.innerText = '🌙 Dark Mode';
+    } else {
+        themeBtn.innerText = '☀️ Light Mode';
+    }
+});
 
 // ফ্যাক্টোরিয়াল বের করার ফাংশন
 function factorial(n) {
@@ -19,7 +31,7 @@ buttons.forEach(button => {
     button.addEventListener('click', function(e) {
         let btnText = e.target.innerText;
 
-        // Radian এবং Degree মোড পরিবর্তন
+        // Radian এবং Degree মোড
         if (btnText === 'rad') {
             isRadian = true;
             document.getElementById('rad-btn').classList.add('active');
@@ -33,8 +45,21 @@ buttons.forEach(button => {
             return;
         }
 
-        // inv বাটন আপাতত লেআউটের জন্য রাখা হয়েছে (অ্যাডভান্সড ফাংশন)
-        if (btnText === 'inv') return; 
+        // inv বাটনের লজিক
+        if (btnText === 'inv') {
+            isInv = !isInv;
+            e.target.classList.toggle('active');
+            
+            document.querySelectorAll('.fn').forEach(btn => {
+                if (btn.innerText === 'sin') btn.innerText = 'asin';
+                else if (btn.innerText === 'asin') btn.innerText = 'sin';
+                else if (btn.innerText === 'cos') btn.innerText = 'acos';
+                else if (btn.innerText === 'acos') btn.innerText = 'cos';
+                else if (btn.innerText === 'tan') btn.innerText = 'atan';
+                else if (btn.innerText === 'atan') btn.innerText = 'tan';
+            });
+            return;
+        }
 
         if (btnText === 'AC') {
             currentEquation = "";
@@ -47,36 +72,45 @@ buttons.forEach(button => {
         } 
         else if (btnText === '=') {
             try {
-                // মানুষের পড়ার মতো সমীকরণকে কম্পিউটারের পড়ার মতো (JavaScript Math) সমীকরণে রূপান্তর
                 let evalString = currentEquation
                     .replace(/×/g, '*')
                     .replace(/÷/g, '/')
                     .replace(/π/g, 'Math.PI')
                     .replace(/e/g, 'Math.E')
                     .replace(/\^/g, '**')
-                    .replace(/(\d+)!/g, 'factorial($1)') // ফ্যাক্টোরিয়াল রিপ্লেস
+                    .replace(/(\d+)!/g, 'factorial($1)')
                     .replace(/√\(/g, 'Math.sqrt(');
 
-                // sin, cos, tan এর জন্য Radian/Degree লজিক
+                // FIX: \b ব্যবহার করে শব্দগুলোকে আলাদা করা হয়েছে
                 if (!isRadian) {
+                    // Degree মোডে থাকলে
                     evalString = evalString
-                        .replace(/sin\(/g, 'Math.sin(Math.PI/180 * ')
-                        .replace(/cos\(/g, 'Math.cos(Math.PI/180 * ')
-                        .replace(/tan\(/g, 'Math.tan(Math.PI/180 * ');
+                        .replace(/\basin\(/g, '(180/Math.PI) * Math.asin(')
+                        .replace(/\bacos\(/g, '(180/Math.PI) * Math.acos(')
+                        .replace(/\batan\(/g, '(180/Math.PI) * Math.atan(')
+                        .replace(/\bsin\(/g, 'Math.sin(Math.PI/180 * ')
+                        .replace(/\bcos\(/g, 'Math.cos(Math.PI/180 * ')
+                        .replace(/\btan\(/g, 'Math.tan(Math.PI/180 * ');
                 } else {
+                    // Radian মোডে থাকলে
                     evalString = evalString
-                        .replace(/sin\(/g, 'Math.sin(')
-                        .replace(/cos\(/g, 'Math.cos(')
-                        .replace(/tan\(/g, 'Math.tan(');
+                        .replace(/\basin\(/g, 'Math.asin(')
+                        .replace(/\bacos\(/g, 'Math.acos(')
+                        .replace(/\batan\(/g, 'Math.atan(')
+                        .replace(/\bsin\(/g, 'Math.sin(')
+                        .replace(/\bcos\(/g, 'Math.cos(')
+                        .replace(/\btan\(/g, 'Math.tan(');
                 }
 
-                evalString = evalString.replace(/log\(/g, 'Math.log10(').replace(/ln\(/g, 'Math.log(');
+                // log এবং ln ফিক্স
+                evalString = evalString
+                    .replace(/\blog\(/g, 'Math.log10(')
+                    .replace(/\bln\(/g, 'Math.log(');
 
-                // হিসাব করা
                 let finalResult = eval(evalString);
                 
-                // দশমিকের পর বেশি সংখ্যা থাকলে সুন্দর করে দেখানো
-                if(finalResult % 1 !== 0) {
+                // দশমিকের পরের সংখ্যা ঠিক করা
+                if(finalResult % 1 !== 0 && finalResult !== undefined) {
                     finalResult = parseFloat(finalResult.toFixed(8));
                 }
 
@@ -86,8 +120,7 @@ buttons.forEach(button => {
             }
         } 
         else {
-            // ফাংশনগুলোতে ক্লিক করলে সাথে ব্র্যাকেট যুক্ত হবে
-            let funcsWithBrackets = ['sin', 'cos', 'tan', 'log', 'ln', '√'];
+            let funcsWithBrackets = ['sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'log', 'ln', '√'];
             if (funcsWithBrackets.includes(btnText)) {
                 currentEquation += btnText + "(";
             } else {
@@ -96,19 +129,4 @@ buttons.forEach(button => {
             equationElement.innerText = currentEquation;
         }
     });
-});
-
-// থিম পরিবর্তন করার লজিক
-let themeBtn = document.getElementById('theme-btn');
-
-themeBtn.addEventListener('click', function() {
-    // বডিতে 'light-theme' ক্লাসটি যুক্ত বা রিমুভ করা
-    document.body.classList.toggle('light-theme');
-    
-    // থিম অনুযায়ী বাটনের লেখা পরিবর্তন করা
-    if (document.body.classList.contains('light-theme')) {
-        themeBtn.innerText = '🌙 Dark Mode';
-    } else {
-        themeBtn.innerText = '☀️ Light Mode';
-    }
 });

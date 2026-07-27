@@ -193,3 +193,17 @@ body.light-theme .operator, body.light-theme .equal {
 body.light-theme .operator:active, body.light-theme .equal:active {
     background-color: #d97706;
 }
+
+/* লাইট মোডে Active বাটন (rad, deg, inv) পরিষ্কারভাবে বোঝানোর জন্য */
+body.light-theme .mode.active, 
+body.light-theme .btn.active {
+    background-color: #9ca3af; /* একটু গাঢ় ছাই রঙ */
+    color: #000000;
+    font-weight: bold;
+    box-shadow: inset 0px 3px 5px rgba(0,0,0,0.2); /* ভেতরে হালকা শ্যাডো */
+}
+
+/* ডার্ক মোডে inv বাটন সিলেক্ট করলে যেন বুঝা যায় */
+.btn.active {
+    background-color: #555555; 
+}
