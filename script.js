@@ -70,6 +70,7 @@ buttons.forEach(button => {
             currentEquation = currentEquation.slice(0, -1);
             equationElement.innerText = currentEquation;
         } 
+        // = বাটনের লজিক শুরু
         else if (btnText === '=') {
             try {
                 let evalString = currentEquation
@@ -81,7 +82,6 @@ buttons.forEach(button => {
                     .replace(/(\d+)!/g, 'factorial($1)')
                     .replace(/√\(/g, 'Math.sqrt(');
 
-                // FIX: \b ব্যবহার করে শব্দগুলোকে আলাদা করা হয়েছে
                 if (!isRadian) {
                     // Degree মোডে থাকলে
                     evalString = evalString
@@ -109,16 +109,21 @@ buttons.forEach(button => {
 
                 let finalResult = eval(evalString);
                 
-                // দশমিকের পরের সংখ্যা ঠিক করা
-                if(finalResult % 1 !== 0 && finalResult !== undefined) {
-                    finalResult = parseFloat(finalResult.toFixed(8));
+                // NaN বা Infinity চেক করার নতুন লজিক
+                if (Number.isNaN(finalResult) || !isFinite(finalResult)) {
+                    resultElement.innerText = 'Error';
+                } else {
+                    // দশমিকের পরের সংখ্যা ঠিক করা
+                    if(finalResult % 1 !== 0 && finalResult !== undefined) {
+                        finalResult = parseFloat(finalResult.toFixed(8));
+                    }
+                    resultElement.innerText = finalResult;
                 }
-
-                resultElement.innerText = finalResult;
             } catch (error) {
                 resultElement.innerText = 'Error';
             }
         } 
+        // = বাটনের লজিক শেষ
         else {
             let funcsWithBrackets = ['sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'log', 'ln', '√'];
             if (funcsWithBrackets.includes(btnText)) {
